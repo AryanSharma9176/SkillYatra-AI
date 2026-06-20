@@ -1,10 +1,10 @@
 # SkillPath AI
 
-SkillPath AI is a full-stack MERN application designed to help students learn technology skills through personalized AI-generated learning roadmaps. This project is aligned with UN Sustainable Development Goal 4 (Quality Education).
+SkillPath AI is a full-stack MERN application designed to help students learn technology skills through personalized AI-generated learning roadmaps. This project is aligned with UN Sustainable Development Goal 4, Quality Education.
 
 ## Tech Stack
 
-**Frontend:**
+**Frontend**
 - React.js
 - React Router DOM
 - Tailwind CSS
@@ -13,129 +13,119 @@ SkillPath AI is a full-stack MERN application designed to help students learn te
 - React Toastify
 - Lucide React Icons
 
-**Backend:**
+**Backend**
 - Node.js
 - Express.js
 
-**Database:**
+**Database**
 - MongoDB Atlas
 - Mongoose
 
-**Authentication:**
+**Authentication**
 - JWT Authentication
 - Bcrypt Password Hashing
 
-**AI:**
+**AI**
 - Groq API
-- LLaMA 3 Model
+- Llama models
 
-**Deployment:**
+**Deployment**
 - Frontend: Vercel
 - Backend: Render
 
 ## Project Structure
 
-```
+```text
 /
-├── client/         # React Frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   └── ...
-│   └── package.json
-│
-└── server/         # Node.js Backend
-    ├── config/
-    ├── controllers/
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    ├── utils/
-    ├── server.js
-    └── package.json
+|-- client/         # React frontend
+|   |-- src/
+|   |   |-- components/
+|   |   |-- context/
+|   |   |-- pages/
+|   |   |-- routes/
+|   |   |-- services/
+|   |   `-- ...
+|   `-- package.json
+|
+`-- server/         # Node.js backend
+    |-- config/
+    |-- controllers/
+    |-- middleware/
+    |-- models/
+    |-- routes/
+    |-- utils/
+    |-- server.js
+    `-- package.json
 ```
 
 ## Environment Variables
 
 Create a `.env` file in the `server` directory with the following variables:
 
-```
+```env
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 GROQ_API_KEY=your_groq_api_key
 PORT=5000
 ```
 
-## Installation and Setup
+Optional Groq model overrides:
 
-**1. Clone the repository:**
-```bash
-git clone <repository_url>
-cd skillpath-ai
+```env
+GROQ_ROADMAP_MODEL=llama-3.3-70b-versatile
+GROQ_CHAT_MODEL=llama-3.1-8b-instant
+GROQ_QUIZ_MODEL=llama-3.1-8b-instant
+GROQ_PROJECT_MODEL=llama-3.1-8b-instant
 ```
 
-**2. Install server dependencies:**
+## Installation and Setup
+
+Install server dependencies:
+
 ```bash
 cd server
 npm install
 ```
 
-**3. Install client dependencies:**
+Install client dependencies:
+
 ```bash
 cd ../client
 npm install
 ```
 
-**4. Run the development servers:**
+Run the backend:
 
-- **Backend:** In the `server` directory, run:
-  ```bash
-  npm run dev
-  ```
-  The server will start on `http://localhost:5000`.
+```bash
+cd server
+npm run dev
+```
 
-- **Frontend:** In the `client` directory, run:
-  ```bash
-  npm run dev
-  ```
-  The React app will start on `http://localhost:3000`.
+The server starts on `http://localhost:5000`.
+
+Run the frontend:
+
+```bash
+cd client
+npm run dev
+```
+
+The React app starts on `http://localhost:3000`.
 
 ## Deployment
 
-### Backend (Render)
+### Backend on Render
 
-1.  Push your code to a GitHub repository.
-2.  Go to [Render](https://render.com/) and create a new "Web Service".
-3.  Connect your GitHub repository.
-4.  Configure the service:
-    -   **Name:** skillpath-ai-server
-    -   **Root Directory:** `server`
-    -   **Build Command:** `npm install`
-    -   **Start Command:** `npm start`
-5.  Add your environment variables from the `.env` file in the "Environment" section.
-6.  Click "Create Web Service". Render will automatically deploy your backend.
+1. Push your code to a GitHub repository.
+2. Create a new Render Web Service.
+3. Set the root directory to `server`.
+4. Set the build command to `npm install`.
+5. Set the start command to `npm start`.
+6. Add the required environment variables in Render.
 
-### Frontend (Vercel)
+### Frontend on Vercel
 
-1.  Push your code to a GitHub repository (can be the same one).
-2.  Go to [Vercel](https://vercel.com/) and create a new project.
-3.  Import your GitHub repository.
-4.  Configure the project:
-    -   **Framework Preset:** Vite
-    -   **Root Directory:** `client`
-5.  Vercel will automatically detect the settings. You need to set up the proxy to your backend. Create a `vercel.json` file in the `client` directory:
-    ```json
-    {
-      "rewrites": [
-        {
-          "source": "/api/(.*)",
-          "destination": "https://your-render-backend-url.onrender.com/api/$1"
-        }
-      ]
-    }
-    ```
-    Replace `https://your-render-backend-url.onrender.com` with your actual Render backend URL.
-6.  Deploy. Vercel will build and deploy your React application.
+1. Create a Vercel project with the root directory set to `client`.
+2. Keep the framework preset as Vite.
+3. Configure `client/vercel.json` so `/api/*` rewrites to your deployed backend URL.
+4. Deploy the frontend.

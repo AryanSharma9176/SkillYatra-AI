@@ -1,16 +1,36 @@
 import React from 'react';
-import { Link } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Clock3, Star } from 'lucide-react';
 
 const ResourceCard = ({ resource }) => {
   return (
-    <a href={resource.url} target="_blank" rel="noopener noreferrer" className="block bg-gray-800 p-6 rounded-lg hover:bg-gray-700">
-      <div className="flex justify-between items-start">
-        <h3 className="text-xl font-bold mb-2">{resource.title}</h3>
-        <Link className="text-indigo-400" />
+    <motion.a href={resource.url} target="_blank" rel="noopener noreferrer" whileHover={{ y: -4 }} className="glass-card block overflow-hidden p-0">
+      <div className="h-40 bg-gradient-to-br from-indigo-500/25 via-sky-500/15 to-emerald-500/20 p-5">
+        <div className="flex items-center justify-between">
+          <span className="badge-soft capitalize">{resource.type}</span>
+          <div className="flex items-center gap-1 rounded-full border border-[rgb(var(--border))] bg-[rgba(var(--card),0.82)] px-3 py-1 text-xs font-medium text-[rgb(var(--text))]">
+            <Star className="h-3.5 w-3.5 text-amber-400" /> 4.8
+          </div>
+        </div>
+        <div className="mt-14 h-1.5 rounded-full bg-white/10">
+          <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400" />
+        </div>
       </div>
-      <p className="text-gray-400 mb-4">Topic: {resource.topic}</p>
-      <span className="bg-gray-700 px-2 py-1 rounded-full text-sm">{resource.type}</span>
-    </a>
+      <div className="space-y-4 p-5">
+        <div>
+          <h3 className="text-xl font-semibold text-[rgb(var(--text))]">{resource.title}</h3>
+          <p className="mt-2 text-sm leading-6 text-[rgb(var(--muted))]">{resource.description || `High quality ${resource.type.toLowerCase()} focused on ${resource.topic}.`}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[rgb(var(--muted))]">
+          <span className="badge-soft">{resource.topic}</span>
+          <span className="badge-soft"><Clock3 className="mr-1 h-3.5 w-3.5" /> 12 min</span>
+        </div>
+        <div className="flex items-center justify-between pt-1">
+          <span className="text-sm text-[rgb(var(--muted))]">Open resource</span>
+          <ArrowUpRight className="h-5 w-5 text-indigo-500" />
+        </div>
+      </div>
+    </motion.a>
   );
 };
 

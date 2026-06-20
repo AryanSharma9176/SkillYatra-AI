@@ -13,7 +13,7 @@ const getResources = asyncHandler(async (req, res) => {
     filter.type = type;
   }
   
-  const roadmap = await Roadmap.findOne({ userId: req.user._id });
+  const roadmap = await Roadmap.findOne({ userId: req.user._id }).sort({ createdAt: -1 });
   if (roadmap) {
       filter.topic = roadmap.goal;
   } else if (topic) {

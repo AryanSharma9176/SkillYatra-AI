@@ -6,7 +6,7 @@ const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <div>Loading...</div>; // Or a spinner component
+    return <div className="section-shell pt-28 pb-12 text-center text-[rgb(var(--muted))]">Loading...</div>;
   }
 
   if (!user) {

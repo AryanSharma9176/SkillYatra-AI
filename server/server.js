@@ -1,5 +1,5 @@
+import './config/env.js';
 import express from 'express';
-import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './config/db.js';
 import userRoutes from './routes/userRoutes.js';
@@ -10,9 +10,19 @@ import projectRoutes from './routes/projectRoutes.js';
 import resourceRoutes from './routes/resourceRoutes.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 
-dotenv.config();
-console.log("SERVER KEY:", process.env.GROQ_API_KEY);
-connectDB();
+const requiredEnv = ['MONGO_URI', 'JWT_SECRET'];
+const missingEnv = requiredEnv.filter((key) => !process.env[key]);
+
+if (missingEnv.length) {
+  console.error(`Missing required environment variables: ${missingEnv.join(', ')}`);
+  process.exit(1);
+}
+
+if (!process.env.GROQ_API_KEY) {
+  console.warn('GROQ_API_KEY is not configured. AI routes will fail until it is set.');
+}
+
+await connectDB();
 
 const app = express();
 
@@ -35,4 +45,4 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
